@@ -213,10 +213,15 @@ $(function() {
                 }
                 //console.log(newDiam);
             }
-        }        
+        }
+        
+        self.onTabChange = function(current, previous) {
+            if (current === "#tab_plugin_gcode_ripper") {
+                self.fetchGCodeFiles();
+            }
+        };
     }
     
-
     OCTOPRINT_VIEWMODELS.push({
         construct: Gcode_ripperViewModel,
         // ViewModels your plugin depends on, e.g. loginStateViewModel, settingsViewModel, ...
